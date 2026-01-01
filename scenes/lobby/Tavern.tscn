@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8r276oekl3ec"]
+
+[ext_resource type="Script" uid="uid://btnr8m55aagol" path="res://scenes/scripts/Building.gd" id="1_1qhnl"]
+[ext_resource type="Texture2D" uid="uid://5xcnug5iih8d" path="res://Assets/Structures2.png" id="2_4gtpq"]
+
+[node name="Tavern" type="StaticBody2D" node_paths=PackedStringArray("sprite")]
+input_pickable = true
+script = ExtResource("1_1qhnl")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+y_sort_enabled = true
+texture = ExtResource("2_4gtpq")
+centered = false
+offset = Vector2(-30, -95)
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-26, -14, 0, 0, 21, -11, 36, -3, 61, -14, 20, -36)
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
+
+[node name="SelectionMarker" type="Sprite2D" parent="."]
+
+[node name="OverheadUI" type="Control" parent="."]
+custom_minimum_size = Vector2(0, -100)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ProgressBar" type="ProgressBar" parent="OverheadUI"]
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="LevelLabel" type="Label" parent="OverheadUI"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
